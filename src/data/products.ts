@@ -88,7 +88,7 @@ export const products: Product[] = [
     name: 'Discord Nitro',
     category: 'games',
     delivery: 'pending',
-    logo: '', // плитка «DC», позже — /public/brands/discord.svg
+    logo: '', // знак из simple-icons; позже — официальный /public/brands/discord.svg
     description:
       'Подписка Discord Nitro и Nitro Basic на аккаунт получателя. Способ выдачи уточняется.',
     recipientFields: ['discordUsername'],
