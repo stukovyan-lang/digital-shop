@@ -114,14 +114,33 @@ export function HeroStage() {
   const bornAt = useRef(0);
   const [quality, setQuality] = useState<Quality | null>(null); // null — ещё не определён
   const [ready, setReady] = useState(false);
+  const [go3d, setGo3d] = useState(false); // сцену начинаем грузить после load и простоя
+  const [slow, setSlow] = useState(false); // сцена не успела за 7 с — показываем карточки фолбэка
   const [inView, setInView] = useState(true);
   const [tabVisible, setTabVisible] = useState(true);
 
   // 3D только на high/medium; low = CSS-фолбэк
-  const want3d = quality === 'high' || quality === 'medium';
+  const want3d = go3d && (quality === 'high' || quality === 'medium');
+  // Карточки CSS-фолбэка показываем только там, где 3D не будет (low) или он не успел.
+  // Иначе на перезагрузке секунду видны «старые» плоские карточки, а потом они сменяются сценой.
+  const showCards = quality === 'low' || slow;
   const active = inView && tabVisible; // вне экрана или на скрытой вкладке — frameloop="demand"
 
-  // Определяем уровень и грузим сцену после отрисовки первого экрана (в простое)
+  // Уровень качества определяем сразу после первой отрисовки: для low карточки фолбэка
+  // нужны без задержки, для high/medium — наоборот, не нужны вовсе
+  useEffect(() => {
+    const id = window.setTimeout(() => setQuality(detectQuality()), 0);
+    return () => clearTimeout(id);
+  }, []);
+
+  // Сцена не отрисовалась за 7 с после старта загрузки — показываем фолбэк, чтобы справа не было пусто
+  useEffect(() => {
+    if (!go3d || ready) return;
+    const id = window.setTimeout(() => setSlow(true), 7000);
+    return () => clearTimeout(id);
+  }, [go3d, ready]);
+
+  // Грузим сцену после отрисовки первого экрана (в простое)
   useEffect(() => {
     const w = window as Window & {
       requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number;
@@ -129,7 +148,7 @@ export function HeroStage() {
     };
     const start = () => {
       bornAt.current = performance.now();
-      setQuality(detectQuality());
+      setGo3d(true);
     };
     // Не конкурируем с загрузкой страницы: ждём window.load, затем простой потока
     let cancelIdle = () => {};
@@ -255,7 +274,15 @@ export function HeroStage() {
             <Logo decorative size={240} className="h-full w-auto" />
           </div>
 
-          <div ref={orbit} className="nx-orbit">
+          <div
+            ref={orbit}
+            className="nx-orbit"
+            style={{
+              opacity: showCards && !ready ? 1 : 0,
+              transition: 'transform 0.5s var(--nx-ease), opacity 0.7s',
+            }}
+            inert={!showCards || ready || undefined}
+          >
             {CARDS.map((c, i) => {
               const p = getProduct(c.slug)!;
               return (
@@ -314,7 +341,7 @@ export function HeroStage() {
           </div>
         )}
 
-        {ready && (
+        {(ready || !showCards) && (
           <ul className="sr-only">
             {CARDS.map((c) => {
               const p = getProduct(c.slug)!;
