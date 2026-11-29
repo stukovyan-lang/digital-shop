@@ -1,3 +1,4 @@
+import { Logo } from '@/components/ui/Logo';
 import { site } from '@/config/site';
 
 /**
@@ -10,7 +11,9 @@ export function Preloader() {
   return (
     <div className="nx-pre" aria-hidden>
       <div className="nx-pre-in">
-        <div className="nx-pre-mark" />
+        <div className="nx-pre-mark">
+          <Logo size={104} decorative />
+        </div>
         <div className="nx-pre-bar" />
         <span className="nx-display text-sm text-muted">{site.name}</span>
       </div>

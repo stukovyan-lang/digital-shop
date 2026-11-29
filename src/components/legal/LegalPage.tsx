@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { PH } from '@/config/placeholders';
+import { site } from '@/config/site';
 
 /** Текстовая заглушка юридических страниц. Реальный текст — на этапе 2. */
 export function LegalPage({ title, children }: { title: string; children?: ReactNode }) {
@@ -9,7 +10,7 @@ export function LegalPage({ title, children }: { title: string; children?: React
       <div className="nx-glass mt-8 rounded-nx-24 p-6 sm:p-8">
         {children ?? (
           <p className="text-muted">
-            Здесь будет текст документа. Условия: {PH.TERMS}. Сайт: {PH.DOMAIN}.
+            Здесь будет текст документа. Условия: {PH.TERMS}. Сайт: {site.domain}.
           </p>
         )}
       </div>

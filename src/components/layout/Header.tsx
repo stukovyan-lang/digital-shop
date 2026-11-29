@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
+import { Logo } from '@/components/ui/Logo';
 import { site } from '@/config/site';
 import { useCartCount } from '@/store/cart';
 
@@ -15,13 +16,10 @@ export function Header() {
           aria-label={`${site.name} — на главную`}
           className="flex min-h-11 items-center gap-3 text-[var(--nx-text)] no-underline hover:text-white"
         >
-          <span
-            aria-hidden
-            className="block h-9 w-9 shrink-0 rounded-nx-12"
-            style={{
-              background: 'var(--nx-grad)',
-              boxShadow: '0 0 24px -4px rgba(255,46,136,.7)',
-            }}
+          <Logo
+            size={30}
+            decorative
+            className="shrink-0 drop-shadow-[0_0_14px_rgba(59,130,246,.45)]"
           />
           <span className="nx-display text-[15px] font-bold max-[760px]:hidden">{site.name}</span>
         </Link>

@@ -6,26 +6,28 @@ import { Bloom, EffectComposer } from '@react-three/postprocessing';
 import { useRef } from 'react';
 import { MathUtils, type Group } from 'three';
 import { GlassCard, type SceneQuality } from './GlassCard';
+import { LogoMesh } from './LogoMesh';
 import { SynthGrid } from './SynthGrid';
 
 export type SceneCard = { slug: string; name: string; priceText: string; glow: string };
 
 type Layout = { pos: [number, number, number]; rot: [number, number, number]; speed: number };
 
-// 3×2 на десктопе, 2×2 на мобильном (как в CSS-фолбэке)
+// Знак AIveyan — в центре, карточки парят вокруг него: 2+2 по бокам и 2 глубже, сверху и снизу.
+// На мобильном — 4 карточки 2×2, знак крупно за ними.
 const WIDE: Layout[] = [
-  { pos: [-1.75, 1.2, 0.2], rot: [0, 0.18, -0.1], speed: 1.2 },
-  { pos: [0, 1.05, 0.6], rot: [0, -0.14, 0.05], speed: 1.5 },
-  { pos: [1.75, 1.25, 0], rot: [0, -0.2, 0.1], speed: 1.1 },
-  { pos: [-1.75, -1.15, 0.9], rot: [0, 0.14, 0.08], speed: 1.4 },
-  { pos: [0, -1.3, 0.5], rot: [0, -0.1, -0.05], speed: 1.3 },
-  { pos: [1.75, -1.1, 1.1], rot: [0, -0.18, -0.12], speed: 1.6 },
+  { pos: [-2.4, 1.15, 0.3], rot: [0, 0.2, -0.1], speed: 1.2 },
+  { pos: [2.4, 1.25, 0.2], rot: [0, -0.2, 0.1], speed: 1.1 },
+  { pos: [-2.4, -1.2, 0.7], rot: [0, 0.16, 0.08], speed: 1.4 },
+  { pos: [2.4, -1.1, 0.9], rot: [0, -0.18, -0.1], speed: 1.6 },
+  { pos: [-0.15, 2.05, -1.5], rot: [0, 0.08, 0.03], speed: 1.5 },
+  { pos: [0.15, -2.05, -1.4], rot: [0, -0.08, -0.03], speed: 1.3 },
 ];
 const COMPACT: Layout[] = [
-  { pos: [-0.97, 1.25, 0.2], rot: [0, 0.14, -0.08], speed: 1.2 },
-  { pos: [0.97, 1.05, 0.5], rot: [0, -0.14, 0.06], speed: 1.5 },
-  { pos: [-0.97, -1.25, 0.6], rot: [0, 0.12, 0.07], speed: 1.4 },
-  { pos: [0.97, -1.4, 0.9], rot: [0, -0.12, -0.08], speed: 1.3 },
+  { pos: [-0.95, 2.0, 0.2], rot: [0, 0.14, -0.08], speed: 1.2 },
+  { pos: [0.95, 1.95, 0.4], rot: [0, -0.14, 0.06], speed: 1.5 },
+  { pos: [-0.95, -2.0, 0.4], rot: [0, 0.12, 0.07], speed: 1.4 },
+  { pos: [0.95, -2.05, 0.6], rot: [0, -0.12, -0.08], speed: 1.3 },
 ];
 
 type Tilt = { x: number; y: number };
@@ -49,8 +51,8 @@ function Rig({
   const layout = compact ? COMPACT : WIDE;
   const visible = cards.slice(0, layout.length);
   const scale = compact
-    ? Math.min(1.25, viewport.width / 3.9)
-    : Math.min(1.15, viewport.width / 6.0);
+    ? Math.min(1.25, viewport.width / 3.9, viewport.height / 6.3)
+    : Math.min(1.15, viewport.width / 7.4, viewport.height / 6.3);
 
   useFrame((state, dt) => {
     const g = group.current;
@@ -65,6 +67,7 @@ function Rig({
 
   return (
     <group ref={group} scale={scale}>
+      <LogoMesh quality={quality} scale={compact ? 0.56 : 0.92} position={[0, 0, 0]} />
       {visible.map((c, i) => (
         <GlassCard
           key={c.slug}

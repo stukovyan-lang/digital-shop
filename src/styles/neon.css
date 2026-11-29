@@ -80,17 +80,44 @@
     transform: translateX(-50%);
   }
 }
-@keyframes nx-premark {
-  0% {
-    transform: scale(0.4) rotate(-45deg);
+@keyframes nx-wingl {
+  from {
+    transform: translate(16px, 46px);
     opacity: 0;
   }
-  40% {
-    transform: scale(1.08) rotate(0);
+  60% {
     opacity: 1;
   }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes nx-wingr {
+  from {
+    transform: translate(-16px, 46px);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes nx-preglow {
+  0%,
+  55% {
+    filter: none;
+  }
+  72% {
+    filter: drop-shadow(0 0 26px rgba(59, 130, 246, 0.95))
+      drop-shadow(0 0 54px rgba(255, 46, 136, 0.8));
+  }
   100% {
-    transform: scale(1);
+    filter: drop-shadow(0 0 16px rgba(59, 130, 246, 0.5))
+      drop-shadow(0 0 30px rgba(255, 46, 136, 0.4));
   }
 }
 @keyframes nx-prebar {
@@ -646,15 +673,23 @@
     justify-content: center;
     gap: 28px;
   }
+  /* знак: крылья выезжают снизу, расходясь от центра; затем вспышка свечения (общее время прежнее) */
   .nx-pre-mark {
-    width: 84px;
-    height: 84px;
-    border-radius: 24px;
-    background: var(--nx-grad);
-    box-shadow:
-      0 0 60px -6px rgba(255, 46, 136, 0.8),
-      0 0 90px -10px rgba(59, 130, 246, 0.7);
-    animation: nx-premark 1.9s var(--nx-ease) both;
+    animation: nx-preglow 1.9s var(--nx-ease) both;
+  }
+  .nx-pre-mark svg {
+    display: block;
+    overflow: visible;
+  }
+  .nx-pre-mark [data-wing] {
+    animation: var(--nx-wing, nx-wingl) 1.05s var(--nx-ease) both;
+  }
+  .nx-pre-mark [data-wing='right'] {
+    --nx-wing: nx-wingr;
+  }
+  .nx-pre-mark [data-wing='fold'] {
+    --nx-wing: nx-wingr;
+    animation-delay: 0.08s;
   }
   .nx-pre-bar {
     width: 220px;
@@ -779,12 +814,39 @@
   container-type: inline-size;
 }
 .nx-stage {
-  --cw: min(190px, 31cqw);
+  --cw0: min(190px, 29cqw);
+  --cw: var(--cw0);
   --ch: calc(var(--cw) * 1.316);
 }
 @media (max-width: 760px) {
   .nx-stage {
-    --cw: min(150px, 45cqw);
+    --cw0: min(128px, 40cqw);
+  }
+}
+
+/* плоский знак по центру фолбэка; за карточками, мягкое свечение */
+.nx-hero-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 44%;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 28px rgba(59, 130, 246, 0.5))
+    drop-shadow(0 0 50px rgba(255, 46, 136, 0.35));
+  animation: nx-logofloat 8s ease-in-out infinite;
+}
+@keyframes nx-logofloat {
+  0%,
+  100% {
+    transform: translate(-50%, -50%);
+  }
+  50% {
+    transform: translate(-50%, calc(-50% - 12px));
+  }
+}
+@media (max-width: 760px) {
+  .nx-hero-logo {
+    height: 34%;
   }
 }
 

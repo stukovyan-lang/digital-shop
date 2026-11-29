@@ -35,6 +35,7 @@ export const metadata: Metadata = {
     description: site.description,
   },
   twitter: { card: 'summary_large_image' },
+  robots: site.indexable ? undefined : { index: false, follow: false },
 };
 
 export const viewport: Viewport = {

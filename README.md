@@ -29,3 +29,10 @@ npm run lint && npm run typecheck && npm run format:check
 аппаратного WebGL; дальше `PerformanceMonitor` может только понижать (понижение помним в сессии).
 Параметры для проверки: `?q=high|medium|low` (уровень), `?nopre` (без прелоадера, для Lighthouse).
 Вне экрана и на скрытой вкладке canvas переходит в `frameloop="demand"`.
+
+## Бренд
+
+Название и домен — в `src/config/site.ts` (`AIveyan`, `aiveyan.com`). Исходники знака — `design/logo/`;
+в сайте: `src/components/ui/Logo.tsx` (плоский SVG), `src/components/three/LogoMesh.tsx` (3D в hero-сцене).
+Иконки генерируются `node scripts/make-icons.mjs` (для ≤48 px — утолщённая версия знака).
+Индексация закрыта (`site.indexable = false`: noindex и `Disallow: /`). `NEXT_PUBLIC_SITE_URL` в Vercel задан только для Production.

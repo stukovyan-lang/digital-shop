@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import { Logo } from '@/components/ui/Logo';
 import { LogoTile } from '@/components/ui/LogoTile';
 import { PH } from '@/config/placeholders';
 import { getProduct } from '@/data/products';
@@ -18,15 +19,16 @@ const PINK = '#ff2e88';
 const BLUE = '#3b82f6';
 const VIOLET = '#a855f7';
 
-// 6 карточек: slug, позиция (доли свободного места), глубина, наклон, свечение
+// 6 карточек вокруг знака. Первые четыре — по углам (они же на мобильном, сетка 2×2 через mx/my),
+// последние две — глубже, сверху и снизу по центру. Порядок совпадает с раскладкой 3D-сцены.
 const CARDS = [
   {
     slug: 'telegram-stars',
     x: 0,
-    y: 0,
+    y: 0.04,
     mx: 0,
     my: 0,
-    z: 40,
+    z: 60,
     r: -6,
     ry: 10,
     glow: 'rgba(59,130,246,.65)',
@@ -34,51 +36,60 @@ const CARDS = [
   },
   {
     slug: 'steam-topup',
-    x: 0.5,
-    y: 0.1,
+    x: 1,
+    y: 0,
     mx: 1,
     my: 0.06,
-    z: 80,
-    r: 3,
-    ry: -8,
+    z: 40,
+    r: 5,
+    ry: -10,
     glow: 'rgba(255,46,136,.6)',
     hex: PINK,
   },
   {
     slug: 'chatgpt',
-    x: 1,
-    y: 0.02,
+    x: 0,
+    y: 0.96,
     mx: 0,
     my: 1,
-    z: 20,
-    r: 6,
-    ry: -12,
+    z: 100,
+    r: 4,
+    ry: 8,
     glow: 'rgba(168,85,247,.6)',
     hex: VIOLET,
   },
   {
     slug: 'spotify',
-    x: 0,
-    y: 0.92,
+    x: 1,
+    y: 1,
     mx: 1,
     my: 1,
-    z: 100,
-    r: 5,
-    ry: 8,
+    z: 120,
+    r: -5,
+    ry: -8,
     glow: 'rgba(255,46,136,.6)',
     hex: PINK,
   },
   {
     slug: 'ps-plus-turkey',
     x: 0.5,
-    y: 0.8,
-    z: 60,
-    r: -3,
-    ry: -6,
+    y: 0,
+    z: -40,
+    r: 2,
+    ry: 4,
     glow: 'rgba(59,130,246,.65)',
     hex: BLUE,
   },
-  { slug: 'xbox', x: 1, y: 1, z: 120, r: -7, ry: -10, glow: 'rgba(168,85,247,.6)', hex: VIOLET },
+  {
+    slug: 'xbox',
+    x: 0.5,
+    y: 1,
+    z: -30,
+    r: -2,
+    ry: -4,
+    glow: 'rgba(168,85,247,.6)',
+    hex: VIOLET,
+  },
 ] as const;
 
 const sceneCards = CARDS.map((c) => ({
@@ -203,7 +214,7 @@ export function HeroStage() {
     <div className="nx-stagewrap">
       <div
         ref={stage}
-        className="nx-stage relative h-[430px] w-full sm:h-[540px]"
+        className="nx-stage relative h-[500px] w-full sm:h-[540px]"
         onPointerMove={onMove}
         onPointerLeave={onLeave}
         onTouchStart={want3d ? askMotion : undefined}
@@ -239,6 +250,10 @@ export function HeroStage() {
             }}
           />
           <div className="nx-grid" aria-hidden />
+          {/* плоский знак — центр композиции (на low и reduced-motion остаётся единственным знаком) */}
+          <div className="nx-hero-logo" aria-hidden>
+            <Logo decorative size={240} className="h-full w-auto" />
+          </div>
 
           <div ref={orbit} className="nx-orbit">
             {CARDS.map((c, i) => {

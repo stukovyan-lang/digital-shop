@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Logo } from '@/components/ui/Logo';
 import { PH } from '@/config/placeholders';
 import { site } from '@/config/site';
 
@@ -10,7 +11,10 @@ export function Footer() {
     <footer className="mx-auto mt-24 max-w-[1240px] px-4 pb-10 sm:px-6">
       <div className="nx-glass flex flex-col gap-8 rounded-nx-24 p-6 sm:flex-row sm:justify-between sm:p-8">
         <div className="max-w-sm">
-          <div className="nx-display text-lg font-bold">{site.name}</div>
+          <div className="flex items-center gap-3">
+            <Logo size={32} decorative />
+            <span className="nx-display text-lg font-bold">{site.name}</span>
+          </div>
           <p className="mt-2 text-sm text-muted">{site.description}</p>
         </div>
         <nav aria-label="Футер" className="flex flex-wrap gap-x-8 gap-y-1">
@@ -32,7 +36,7 @@ export function Footer() {
         </nav>
       </div>
       <p className="mt-6 text-center text-xs text-muted">
-        © {PH.NAME} · {PH.DOMAIN}
+        © {site.name} · {site.domain}
       </p>
     </footer>
   );
