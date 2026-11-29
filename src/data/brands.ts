@@ -40,3 +40,6 @@ export const brands: Record<string, Brand> = {
     color: '#107C10',
   },
 };
+
+/** Монограммы для плиток без знака (пока нет официального SVG). */
+export const monograms: Record<string, string> = { 'discord-nitro': 'DC' };

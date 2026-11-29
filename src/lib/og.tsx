@@ -85,7 +85,14 @@ export async function renderOg({ title, subtitle }: { title: string; subtitle?: 
             fill="url(#l)"
           />
         </svg>
-        <div style={{ fontFamily: 'Unbounded, UnboundedLat', fontSize: 32, fontWeight: 800, display: 'flex' }}>
+        <div
+          style={{
+            fontFamily: 'Unbounded, UnboundedLat',
+            fontSize: 32,
+            fontWeight: 800,
+            display: 'flex',
+          }}
+        >
           <span
             style={{
               backgroundImage: 'linear-gradient(100deg, #4F8DF7, #9B6BF2 55%, #F0488B)',

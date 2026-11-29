@@ -1,5 +1,5 @@
 import { CanvasTexture, SRGBColorSpace } from 'three';
-import { brands } from '@/data/brands';
+import { brands, monograms } from '@/data/brands';
 
 const family = (v: string, fallback: string) => {
   const raw = getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -86,7 +86,7 @@ export async function makeCardTexture(slug: string, name: string, priceText: str
     ctx.font = `700 54px ${display}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(initials(name), 116, 124);
+    ctx.fillText(monograms[slug] ?? initials(name), 116, 124);
   }
   ctx.fillStyle = '#fff';
 

@@ -2,6 +2,7 @@
 export const PH = {
   PRICE: '[ЦЕНА]',
   TERM: '[СРОК]',
+  ORDER: '[ПОРЯДОК]',
   FEE: '[КОМИССИЯ]',
   GATEWAY: '[ШЛЮЗ]',
   TERMS: '[УСЛОВИЯ]',

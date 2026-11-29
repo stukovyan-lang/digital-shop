@@ -2,7 +2,7 @@ import { PH } from '@/config/placeholders';
 
 export type Delivery = 'auto' | 'manual' | 'pending';
 export type Category = 'telegram' | 'games' | 'ai' | 'music';
-export type RecipientField = 'steamLogin' | 'tgUsername' | 'email';
+export type RecipientField = 'steamLogin' | 'tgUsername' | 'email' | 'discordUsername';
 
 export type Product = {
   slug: string;
@@ -81,6 +81,23 @@ export const products: Product[] = [
     description: 'Смена региона аккаунта Steam. Способ выдачи уточняется.',
     recipientFields: ['steamLogin'],
     options: [slot('kz', 'Казахстан (KZ)'), slot('ua', 'Украина (UA)')],
+    priceFrom: null,
+  },
+  {
+    slug: 'discord-nitro',
+    name: 'Discord Nitro',
+    category: 'games',
+    delivery: 'pending',
+    logo: '', // плитка «DC», позже — /public/brands/discord.svg
+    description:
+      'Подписка Discord Nitro и Nitro Basic на аккаунт получателя. Способ выдачи уточняется.',
+    recipientFields: ['discordUsername'],
+    options: [
+      slot('nitro-1m', 'Nitro · 1 месяц'),
+      slot('nitro-1y', 'Nitro · 1 год'),
+      slot('basic-1m', 'Nitro Basic · 1 месяц'),
+      slot('basic-1y', 'Nitro Basic · 1 год'),
+    ],
     priceFrom: null,
   },
   {

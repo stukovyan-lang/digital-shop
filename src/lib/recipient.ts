@@ -27,6 +27,17 @@ export const FIELDS: Record<RecipientField, FieldDef> = {
     validate: (v) =>
       /^@?[A-Za-z0-9_]{5,32}$/.test(v.trim()) ? null : 'Введите username вида @username',
   },
+  discordUsername: {
+    label: 'Discord username',
+    placeholder: 'username',
+    type: 'text',
+    autoComplete: 'off',
+    hint: 'username из профиля Discord, не отображаемое имя.',
+    validate: (v) =>
+      /^@?[a-z0-9_.]{2,32}$/.test(v.trim().toLowerCase())
+        ? null
+        : 'Введите username из профиля Discord',
+  },
   email: {
     label: 'Email получателя',
     placeholder: 'name@example.com',

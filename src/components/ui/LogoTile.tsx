@@ -1,4 +1,4 @@
-import { brands } from '@/data/brands';
+import { brands, monograms } from '@/data/brands';
 import { cn } from '@/lib/cn';
 
 const initials = (name: string) =>
@@ -45,7 +45,7 @@ export function LogoTile({
       style={{ width: size, height: size, fontSize: size * 0.34 }}
       aria-hidden
     >
-      {initials(name)}
+      {(slug && monograms[slug]) || initials(name)}
     </div>
   );
 }
