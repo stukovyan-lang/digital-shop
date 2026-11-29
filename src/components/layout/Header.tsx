@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
 import { Logo } from '@/components/ui/Logo';
+import { Wordmark } from '@/components/ui/Wordmark';
 import { site } from '@/config/site';
 import { useCartCount } from '@/store/cart';
 
@@ -21,7 +22,7 @@ export function Header() {
             decorative
             className="shrink-0 drop-shadow-[0_0_14px_rgba(59,130,246,.45)]"
           />
-          <span className="nx-display text-[15px] font-bold max-[760px]:hidden">{site.name}</span>
+          <Wordmark className="text-[17px] max-[760px]:hidden" />
         </Link>
 
         <nav aria-label="Основная" className="flex items-center gap-1 max-[760px]:hidden">

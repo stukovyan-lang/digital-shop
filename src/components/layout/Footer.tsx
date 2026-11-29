@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Logo } from '@/components/ui/Logo';
+import { Wordmark } from '@/components/ui/Wordmark';
 import { PH } from '@/config/placeholders';
 import { site } from '@/config/site';
 
@@ -13,7 +14,7 @@ export function Footer() {
         <div className="max-w-sm">
           <div className="flex items-center gap-3">
             <Logo size={32} decorative />
-            <span className="nx-display text-lg font-bold">{site.name}</span>
+            <Wordmark className="text-lg" />
           </div>
           <p className="mt-2 text-sm text-muted">{site.description}</p>
         </div>

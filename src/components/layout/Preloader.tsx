@@ -1,5 +1,5 @@
 import { Logo } from '@/components/ui/Logo';
-import { site } from '@/config/site';
+import { Wordmark } from '@/components/ui/Wordmark';
 
 /**
  * Прелоадер — чистый CSS-оверлей поверх уже отрисованного контента (LCP не страдает).
@@ -15,7 +15,7 @@ export function Preloader() {
           <Logo size={104} decorative />
         </div>
         <div className="nx-pre-bar" />
-        <span className="nx-display text-sm text-muted">{site.name}</span>
+        <Wordmark className="text-sm" />
       </div>
     </div>
   );
