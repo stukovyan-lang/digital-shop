@@ -9,7 +9,9 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "indexnow": "node scripts/indexnow.mjs",
+    "deploy:prod": "npx vercel --prod && node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
