@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next';
+import { Suspense } from 'react';
 import { Inter, Unbounded } from 'next/font/google';
+import { Analytics } from '@/components/layout/Analytics';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { Preloader, preloaderScript } from '@/components/layout/Preloader';
@@ -66,6 +68,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <Toaster />
         <StoreHydrator />
         <Preloader />
+        {/* usePathname на динамических роутах (/order/[id]) требует Suspense при cacheComponents */}
+        <Suspense fallback={null}>
+          <Analytics />
+        </Suspense>
       </body>
     </html>
   );
