@@ -28,6 +28,7 @@ export function Header() {
         <nav aria-label="Основная" className="flex items-center gap-1 max-[760px]:hidden">
           {[
             { href: '/#catalog', label: 'Каталог' },
+            { href: '/guides', label: 'Гайды' },
             { href: '/faq', label: 'FAQ' },
           ].map((l) => (
             <Link

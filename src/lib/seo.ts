@@ -6,6 +6,8 @@ const defaultOgImage = { url: '/opengraph-image', width: 1200, height: 630, alt:
 
 type PageMetaInput = {
   title?: string;
+  /** title целиком, без шаблона « · AIveyan» (главная) */
+  absoluteTitle?: string;
   description?: string;
   /** Путь страницы от корня ('/faq'). Без него canonical и og:url не выводятся (приватные страницы, 404). */
   path?: string;
@@ -22,15 +24,16 @@ type PageMetaInput = {
  */
 export function pageMeta({
   title,
+  absoluteTitle,
   description = site.description,
   path,
   private: isPrivate = false,
   ogImage = true,
   type = 'website',
 }: PageMetaInput): Metadata {
-  const ogTitle = title ?? site.name;
+  const ogTitle = absoluteTitle ?? title ?? site.name;
   return {
-    ...(title ? { title } : {}),
+    ...(absoluteTitle ? { title: { absolute: absoluteTitle } } : title ? { title } : {}),
     description,
     alternates: path ? { canonical: path } : undefined,
     openGraph: {

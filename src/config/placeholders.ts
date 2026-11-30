@@ -11,4 +11,7 @@ export const PH = {
   CHANNEL: '@[канал]',
   SUPPORT: '@[поддержка]',
   N: '[N]',
+  CHECK: '[ПРОВЕРИТЬ]',
+  EMAIL: '[EMAIL]',
+  LEGAL: '[РЕКВИЗИТЫ]',
 } as const;

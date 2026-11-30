@@ -16,7 +16,14 @@ export const site = {
   domain: 'aiveyan.com',
   /** false (по умолчанию): noindex на всех страницах и Disallow: / в robots. */
   indexable: allowIndexing,
-  description: 'Цифровые товары с быстрой выдачей: Telegram, Steam, подписки и сервисы.',
+  description:
+    'Telegram Stars и Premium, пополнение Steam, подписки ChatGPT, Gemini, Spotify и Discord Nitro для покупателей из Беларуси. Автовыдача и статус заказа онлайн.',
+  /** Единая формулировка бренда: на главной, в «О нас», футере, JSON-LD и llms.txt. */
+  tagline:
+    'AIveyan — магазин цифровых товаров для покупателей из Беларуси: Telegram Stars и Premium, пополнение Steam, подписки на AI-сервисы, музыку и игры.',
+  /** Список брендов для дисклеймера в футере. */
+  disclaimer:
+    'AIveyan не является партнёром или представителем Valve, Telegram, OpenAI, Google, Spotify, Sony, Microsoft и Discord. Все торговые марки принадлежат их владельцам.',
   // NEXT_PUBLIC_SITE_URL (задан только для production в Vercel) важнее; на превью — URL превью,
   // иначе продакшен-домен проекта на Vercel, локально — localhost
   url:

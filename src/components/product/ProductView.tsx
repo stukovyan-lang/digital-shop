@@ -24,7 +24,16 @@ const initials = (n: string) =>
     .slice(0, 2)
     .toUpperCase();
 
-export function ProductView({ product }: { product: Product }) {
+/** h1 и lead (прямой ответ) приходят из SEO-данных страницы; по умолчанию — имя и описание. */
+export function ProductView({
+  product,
+  h1 = product.name,
+  lead = product.description,
+}: {
+  product: Product;
+  h1?: string;
+  lead?: string;
+}) {
   const flow = flowOf(product);
   const options = product.options ?? [];
   const add = useCartStore((s) => s.add);
@@ -94,7 +103,7 @@ export function ProductView({ product }: { product: Product }) {
   ];
 
   return (
-    <div className="mx-auto max-w-[1240px] px-4 pt-8 pb-4 sm:px-6 lg:pt-12">
+    <div className="mx-auto max-w-[1240px] px-4 pt-5 pb-4 sm:px-6 lg:pt-6">
       <div className="grid items-start gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
         {/* Слева: карточка товара и «Что нужно знать» */}
         <div className="flex flex-col gap-6">
@@ -107,12 +116,12 @@ export function ProductView({ product }: { product: Product }) {
                 <Badge delivery={product.delivery} />
                 <ViewTransition name={`title-${product.slug}`} share="morph" default="none">
                   <h1 className="nx-display mt-3 text-[clamp(1.6rem,3.6vw,2.6rem)] leading-tight font-extrabold">
-                    {product.name}
+                    {h1}
                   </h1>
                 </ViewTransition>
               </div>
             </div>
-            <p className="mt-5 text-muted">{product.description}</p>
+            <p className="mt-5 text-muted">{lead}</p>
           </Glass>
 
           <Glass className="p-6 sm:p-8">

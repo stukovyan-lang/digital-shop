@@ -3,6 +3,7 @@ import { Logo } from '@/components/ui/Logo';
 import { Wordmark } from '@/components/ui/Wordmark';
 import { PH } from '@/config/placeholders';
 import { site } from '@/config/site';
+import { categories } from '@/data/products';
 
 const link =
   'text-muted flex min-h-11 items-center text-sm no-underline transition-colors hover:text-white';
@@ -16,14 +17,22 @@ export function Footer() {
             <Logo size={32} decorative />
             <Wordmark className="text-lg" />
           </div>
-          <p className="mt-2 text-sm text-muted">{site.description}</p>
+          <p className="mt-2 text-sm text-muted">{site.tagline}</p>
         </div>
-        <nav aria-label="Футер" className="flex flex-wrap gap-x-8 gap-y-1">
-          <Link href="/#catalog" className={link}>
-            Каталог
+        <nav aria-label="Футер" className="grid grid-cols-2 gap-x-8 gap-y-1 sm:grid-cols-3">
+          {categories.map((c) => (
+            <Link key={c.id} href={`/catalog/${c.id}`} className={link}>
+              {c.label}
+            </Link>
+          ))}
+          <Link href="/guides" className={link}>
+            Гайды
           </Link>
           <Link href="/faq" className={link}>
             FAQ
+          </Link>
+          <Link href="/about" className={link}>
+            О магазине
           </Link>
           <Link href="/offer" className={link}>
             Оферта
@@ -36,7 +45,8 @@ export function Footer() {
           </a>
         </nav>
       </div>
-      <p className="mt-6 text-center text-xs text-muted">
+      <p className="mx-auto mt-6 max-w-3xl text-center text-xs text-muted">{site.disclaimer}</p>
+      <p className="mt-3 text-center text-xs text-muted">
         © {site.name} · {site.domain}
       </p>
     </footer>
