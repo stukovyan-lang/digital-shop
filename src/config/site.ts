@@ -1,12 +1,21 @@
 const tg = (username: string | undefined) =>
   username ? `https://t.me/${username.replace(/^@/, '')}` : '#';
 
+/**
+ * Индексация включается только флагом NEXT_PUBLIC_ALLOW_INDEXING=true (решает владелец, перед запуском)
+ * и только в Production: на превью Vercel сайт закрыт всегда, даже если флаг выставлен.
+ * Локально (VERCEL_ENV не задан) флаг работает — чтобы проверить robots/sitemap в режиме «открыто».
+ */
+const allowIndexing =
+  process.env.NEXT_PUBLIC_ALLOW_INDEXING === 'true' &&
+  (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'production');
+
 /** Все URL, ники и ключи берутся из .env (см. .env.example). */
 export const site = {
   name: 'AIveyan',
   domain: 'aiveyan.com',
-  /** Пока false: noindex на всех страницах и Disallow: / в robots. Снять — только по решению владельца. */
-  indexable: false,
+  /** false (по умолчанию): noindex на всех страницах и Disallow: / в robots. */
+  indexable: allowIndexing,
   description: 'Цифровые товары с быстрой выдачей: Telegram, Steam, подписки и сервисы.',
   // NEXT_PUBLIC_SITE_URL (задан только для production в Vercel) важнее; на превью — URL превью,
   // иначе продакшен-домен проекта на Vercel, локально — localhost

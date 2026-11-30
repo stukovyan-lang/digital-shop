@@ -6,7 +6,11 @@ import { Stats } from '@/components/home/Stats';
 import { Steps } from '@/components/home/Steps';
 import { TelegramBlock } from '@/components/home/TelegramBlock';
 import { Reveal } from '@/components/ui/Reveal';
+import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { pageMeta } from '@/lib/seo';
+
+export const metadata: Metadata = pageMeta({ path: '/' });
 
 const wrap = 'mx-auto max-w-[1240px] px-4 sm:px-6';
 

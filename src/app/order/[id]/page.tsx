@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { Suspense } from 'react';
 import { OrderStatusView } from '@/components/order/OrderStatusView';
 
-export const metadata: Metadata = { title: 'Статус заказа', robots: { index: false } };
+export const metadata: Metadata = pageMeta({ title: 'Статус заказа', private: true });
 
 async function Content({ params }: { params: PageProps<'/order/[id]'>['params'] }) {
   const { id } = await params;

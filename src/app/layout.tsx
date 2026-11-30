@@ -6,6 +6,7 @@ import { Preloader, preloaderScript } from '@/components/layout/Preloader';
 import { StoreHydrator } from '@/components/layout/StoreHydrator';
 import { Toaster } from '@/components/ui/Toaster';
 import { site } from '@/config/site';
+import { pageMeta } from '@/lib/seo';
 import './globals.css';
 
 const unbounded = Unbounded({
@@ -22,20 +23,11 @@ const inter = Inter({
   display: 'swap',
 });
 
+// Без canonical: его задаёт каждая страница сама (иначе 404 и приватные страницы наследуют '/').
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.name, template: `%s · ${site.name}` },
-  description: site.description,
-  alternates: { canonical: '/' },
-  openGraph: {
-    siteName: site.name,
-    locale: 'ru_RU',
-    type: 'website',
-    title: site.name,
-    description: site.description,
-  },
-  twitter: { card: 'summary_large_image' },
-  robots: site.indexable ? undefined : { index: false, follow: false },
+  ...pageMeta({}),
 };
 
 export const viewport: Viewport = {

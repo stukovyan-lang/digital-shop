@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import { ProductView } from '@/components/product/ProductView';
 import { getProduct, products } from '@/data/products';
@@ -13,11 +14,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const p = getProduct(slug);
   if (!p) return {};
-  return {
+  // OG-картинка — из product/[slug]/opengraph-image.tsx
+  return pageMeta({
     title: p.name,
     description: p.description,
-    openGraph: { title: p.name, description: p.description },
-  };
+    path: `/product/${p.slug}`,
+    ogImage: false,
+  });
 }
 
 export default async function ProductPage({ params }: PageProps<'/product/[slug]'>) {
