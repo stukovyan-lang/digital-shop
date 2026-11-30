@@ -14,7 +14,7 @@
 - После каждого шага: `npm run build`, `npm run lint`, коммит.
 - Превью-деплой после каждого шага, ссылку давать пользователю.
 - **Прод (aiveyan.com) — только по явной команде пользователя.**
-- **Индексация выключена до запуска**: `site.indexable = false` (`robots: noindex` и `Disallow: /`). Не снимать без команды.
+- **Индексация выключена до запуска**: флаг `NEXT_PUBLIC_ALLOW_INDEXING` (не задан → `noindex` и `Disallow: /`; на превью всегда выключено). Включает только владелец. SEO-итоги и ручные шаги — `docs/seo/README.md`.
 - `NEXT_PUBLIC_SITE_URL=https://aiveyan.com` задан только для Production; на превью URL превью.
 
 ## Решения по товарам
@@ -32,4 +32,5 @@
 - Этап 1 (UI на моках) готов; этап 2 (реальные OrdersApi/PaymentProvider/AuthProvider, цены из API, официальные SVG) не начат.
 - Проверено: сборка и линт, Lighthouse главной (mobile, локально) 88–93, LCP 0.9 с, CLS 0; прод отдаёт 200 на `/`, `/product/discord-nitro`, `/opengraph-image`.
 - Не проверено: Safari на реальном телефоне, исправление «мигания старого дизайна» в hero на проде (коммит e9d5dbf), официальные логотипы.
+- SEO: тексты товаров/категорий — `src/data/seo.ts`, гайды — `src/data/guides.ts` (черновики с `[ПРОВЕРИТЬ]`), JSON-LD — `src/lib/jsonld.ts`, аналитика за `NEXT_PUBLIC_ANALYTICS`.
 - Ссылки на менеджера/бота/канал ведут на `#`, пока в Vercel не заданы `NEXT_PUBLIC_SUPPORT_USERNAME`, `NEXT_PUBLIC_BOT_USERNAME`, `NEXT_PUBLIC_CHANNEL_USERNAME`, `TELEGRAM_BOT_TOKEN`.
