@@ -6,6 +6,8 @@ import { Preloader, preloaderScript } from '@/components/layout/Preloader';
 import { StoreHydrator } from '@/components/layout/StoreHydrator';
 import { Toaster } from '@/components/ui/Toaster';
 import { site } from '@/config/site';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { organizationLd, websiteLd } from '@/lib/jsonld';
 import { pageMeta } from '@/lib/seo';
 import './globals.css';
 
@@ -42,6 +44,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <script dangerouslySetInnerHTML={{ __html: preloaderScript }} />
       </head>
       <body>
+        <JsonLd data={[organizationLd(), websiteLd()]} />
         <div className="nx-bg" aria-hidden />
         <a
           href="#main"

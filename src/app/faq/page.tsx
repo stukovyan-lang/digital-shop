@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import { FaqView } from '@/components/legal/FaqView';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { allFaq } from '@/data/faq';
+import { faqLd } from '@/lib/jsonld';
 
 export const metadata: Metadata = pageMeta({
   title: 'FAQ',
@@ -10,5 +13,10 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default function FaqPage() {
-  return <FaqView />;
+  return (
+    <>
+      <JsonLd data={faqLd(allFaq)} />
+      <FaqView />
+    </>
+  );
 }

@@ -7,6 +7,8 @@ import { Updated } from '@/components/seo/Updated';
 import { Button } from '@/components/ui/Button';
 import { getGuide, guides } from '@/data/guides';
 import { getProduct } from '@/data/products';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { articleLd, faqLd } from '@/lib/jsonld';
 import { pageMeta } from '@/lib/seo';
 
 export function generateStaticParams() {
@@ -33,6 +35,7 @@ export default async function GuidePage({ params }: PageProps<'/guides/[slug]'>)
 
   return (
     <article className="mx-auto max-w-[880px] px-4 pt-6 sm:px-6">
+      <JsonLd data={[articleLd(g), ...(g.faq.length ? [faqLd(g.faq)] : [])]} />
       <Breadcrumbs
         items={[
           { name: 'Главная', href: '/' },

@@ -5,6 +5,9 @@ import { ProductView } from '@/components/product/ProductView';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { categories, getProduct, products } from '@/data/products';
 import { productSeo } from '@/data/seo';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { faqLd, productLd } from '@/lib/jsonld';
+import { faqOf } from '@/data/seo';
 import { pageMeta } from '@/lib/seo';
 
 export function generateStaticParams() {
@@ -36,6 +39,12 @@ export default async function ProductPage({ params }: PageProps<'/product/[slug]
 
   return (
     <>
+      <JsonLd
+        data={[
+          productLd(product, seo?.answer ?? product.description),
+          ...(seo ? [faqLd(faqOf(product, seo))] : []),
+        ]}
+      />
       <div className="mx-auto max-w-[1240px] px-4 pt-6 sm:px-6">
         <Breadcrumbs
           items={[

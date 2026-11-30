@@ -7,6 +7,8 @@ import { Updated } from '@/components/seo/Updated';
 import { guides } from '@/data/guides';
 import { categories, products, type Category } from '@/data/products';
 import { categorySeo } from '@/data/seo';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { itemListLd } from '@/lib/jsonld';
 import { pageMeta } from '@/lib/seo';
 
 const find = (id: string) => categories.find((c) => c.id === id);
@@ -37,6 +39,7 @@ export default async function CategoryPage({ params }: PageProps<'/catalog/[cate
 
   return (
     <div className="mx-auto max-w-[1240px] px-4 pt-6 sm:px-6">
+      <JsonLd data={itemListLd(list.map((p) => ({ name: p.name, href: `/product/${p.slug}` })))} />
       <Breadcrumbs
         items={[
           { name: 'Главная', href: '/' },
