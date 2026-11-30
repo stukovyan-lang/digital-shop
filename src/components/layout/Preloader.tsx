@@ -21,8 +21,13 @@ export function Preloader() {
   );
 }
 
-/** Выполняется в <head> до первого paint. sessionStorage — «один раз за сессию». */
+/**
+ * Выполняется в <head> до первого paint. sessionStorage — «один раз за сессию».
+ * Боты (Googlebot, YandexBot, AI-краулеры, превью мессенджеров) не получают data-js:
+ * reveal-анимации не прячут у них контент (opacity:0), прелоадер не перекрывает страницу.
+ */
 export const preloaderScript = `(function(){try{
+if(/bot|crawl|spider|slurp|yandex|bingpreview|facebookexternalhit|embedly|perplexity|chatgpt|claude|gpt/i.test(navigator.userAgent))return;
 var d=document.documentElement;d.setAttribute('data-js','');var q=location.search.indexOf('nopre')>-1,
 r=matchMedia('(prefers-reduced-motion: reduce)').matches,k='nx-pre-seen';
 if(q||r||sessionStorage.getItem(k))return;
