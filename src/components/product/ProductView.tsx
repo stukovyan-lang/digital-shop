@@ -9,7 +9,17 @@ import { LogoTile } from '@/components/ui/LogoTile';
 import { Option } from '@/components/ui/Chip';
 import { PH } from '@/config/placeholders';
 import { site } from '@/config/site';
-import { flowOf, formatPrice, type Product } from '@/data/products';
+import {
+  flowOf,
+  formatPrice,
+  formatPriceShort,
+  formatSaving,
+  perMonthCents,
+  priceOf,
+  savingPercent,
+  validAmount,
+  type Product,
+} from '@/data/products';
 import { ordersApi, type Quote } from '@/lib/api';
 import { flyToCart } from '@/lib/fly';
 import { FIELDS } from '@/lib/recipient';
@@ -38,7 +48,9 @@ export function ProductView({
   const options = product.options ?? [];
   const add = useCartStore((s) => s.add);
 
+  const qty = product.quantity;
   const [optionId, setOptionId] = useState(options[0]?.id);
+  const [amountText, setAmountText] = useState(qty ? String(qty.presets[0]) : '');
   const [values, setValues] = useState<Record<string, string>>({});
   const [attempted, setAttempted] = useState(false);
   const [added, setAdded] = useState(false);
@@ -47,7 +59,11 @@ export function ProductView({
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
+  const amountNum = qty && amountText.trim() !== '' ? Number(amountText) : undefined;
+  const amount = qty ? validAmount(qty, amountNum) : null;
+
   useEffect(() => {
+    if (qty) return;
     let cancelled = false;
     void ordersApi.quote(product.slug, optionId).then((q) => {
       if (!cancelled) setQuote(q);
@@ -55,22 +71,33 @@ export function ProductView({
     return () => {
       cancelled = true;
     };
-  }, [product.slug, optionId]);
+  }, [product.slug, optionId, qty]);
 
   const option = options.find((o) => o.id === optionId);
-  const price = formatPrice(quote?.price ?? option?.price ?? null);
+  // Для товаров с вводом количества итог считается сразу, без запроса.
+  const cents = qty
+    ? priceOf(product.slug, undefined, amount ?? undefined)
+    : (quote?.price ?? option?.price ?? null);
+  const price = qty && amount === null ? '—' : formatPrice(cents);
+  const amountError =
+    qty && amount === null ? `Минимум ${qty.min}, количество кратно ${qty.step}` : undefined;
   const errors = Object.fromEntries(
     product.recipientFields.map((f) => [f, FIELDS[f].validate(values[f] ?? '')]),
   );
   const firstInvalid = product.recipientFields.find((f) => errors[f]);
 
   const onAdd = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (amountError) {
+      setAttempted(true);
+      document.getElementById('f-amount')?.focus();
+      return;
+    }
     if (firstInvalid) {
       setAttempted(true);
       document.getElementById(`f-${firstInvalid}`)?.focus();
       return;
     }
-    add({ slug: product.slug, optionId, recipient: values });
+    add({ slug: product.slug, optionId, amount: amount ?? undefined, recipient: values });
     flyToCart(e.currentTarget, initials(product.name));
     setAdded(true);
     clearTimeout(timer.current);
@@ -79,7 +106,7 @@ export function ProductView({
 
   // Текст для менеджера (сценарий manual, в том числе pending)
   const message = [
-    `Здравствуйте! Хочу заказать: ${product.name}${option ? ` — ${option.label}` : ''}.`,
+    `Здравствуйте! Хочу заказать: ${product.name}${option ? ` — ${option.label}` : ''}${qty && amount ? ` — ${amount} ${qty.unitLabel}` : ''}.`,
     ...product.recipientFields.map(
       (f) => `${FIELDS[f].label}: ${values[f]?.trim() || `[${FIELDS[f].label.toLowerCase()}]`}`,
     ),
@@ -174,23 +201,71 @@ export function ProductView({
             </div>
           )}
 
+          {qty && (
+            <div className="mt-6">
+              <Input
+                id="f-amount"
+                label={`Количество ${qty.unitLabel}`}
+                type="number"
+                inputMode="numeric"
+                min={qty.min}
+                step={qty.step}
+                value={amountText}
+                hint={`Минимум ${qty.min}, шаг ${qty.step}. ${formatPriceShort(qty.centsPerStep)} за каждые ${qty.step}.`}
+                error={attempted || amountText.trim() !== '' ? amountError : undefined}
+                onChange={(e) => setAmountText(e.target.value)}
+              />
+              <div className="mt-3 flex flex-wrap gap-2">
+                {qty.presets.map((n) => (
+                  <Option
+                    key={n}
+                    on={amount === n}
+                    onClick={() => setAmountText(String(n))}
+                    className="px-4 py-2"
+                  >
+                    {n}
+                  </Option>
+                ))}
+              </div>
+            </div>
+          )}
+
           {options.length > 0 && (
             <fieldset className="mt-6">
               <legend className="mb-3 text-sm font-medium text-muted">
-                {product.slug === 'steam-region' ? 'Регион' : 'Тариф'}
+                {options.some((o) => o.months) ? 'Срок' : 'Тариф'}
               </legend>
-              <div className="grid grid-cols-2 gap-3">
-                {options.map((o) => (
-                  <Option
-                    key={o.id}
-                    on={o.id === optionId}
-                    onClick={() => setOptionId(o.id)}
-                    className="flex flex-col items-center justify-center px-3 py-2"
-                  >
-                    <span>{o.label}</span>
-                    <span className="text-xs text-muted">{formatPrice(o.price)}</span>
-                  </Option>
-                ))}
+              <div
+                className={
+                  options.some((o) => o.hint) ? 'grid grid-cols-1 gap-3' : 'grid grid-cols-2 gap-3'
+                }
+              >
+                {options.map((o) => {
+                  const month = product.perMonth ? perMonthCents(o) : null;
+                  const pct = savingPercent(product, o);
+                  return (
+                    <Option
+                      key={o.id}
+                      on={o.id === optionId}
+                      onClick={() => setOptionId(o.id)}
+                      className="flex flex-col items-center justify-center px-3 py-2"
+                    >
+                      <span className="font-semibold">{o.label}</span>
+                      <span className="text-sm">{formatPrice(o.price)}</span>
+                      {o.hint && <span className="text-xs text-muted">{o.hint}</span>}
+                      {month !== null && (
+                        <span className="text-xs text-muted">
+                          {formatPrice(month)} / мес
+                          {pct !== null && (
+                            <span className="ml-1.5 font-semibold text-pink-t">
+                              {formatSaving(pct)}
+                            </span>
+                          )}
+                        </span>
+                      )}
+                    </Option>
+                  );
+                })}
               </div>
             </fieldset>
           )}

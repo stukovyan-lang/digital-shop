@@ -4,7 +4,7 @@ export type OrderStatus = 'created' | 'paid' | 'delivering' | 'done' | 'failed';
 export type PaymentMethod = 'crypto' | 'balance';
 
 export type Quote = {
-  /** null → цена ещё не известна, UI показывает [ЦЕНА] */
+  /** Цена в центах. null → цена ещё не известна, UI показывает [ЦЕНА] */
   price: number | null;
   fee: number | null;
 };

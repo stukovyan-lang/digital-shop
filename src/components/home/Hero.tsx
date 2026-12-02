@@ -20,7 +20,8 @@ export function Hero() {
             Пополняй и подписывайся <GradientText>со скоростью света</GradientText>
           </h1>
           <p className="mt-5 max-w-lg text-lg text-muted">
-            {site.tagline} С понятным статусом заказа на каждом шаге.
+            Telegram Stars и Premium, подписки ChatGPT, Spotify и Discord Nitro — цены в долларах и
+            понятный статус заказа на каждом шаге.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button href="/#catalog">Открыть каталог</Button>

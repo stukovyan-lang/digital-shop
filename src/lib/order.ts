@@ -1,5 +1,5 @@
 import { PH } from '@/config/placeholders';
-import { formatPrice, getProduct } from '@/data/products';
+import { formatPrice, getProduct, priceOf } from '@/data/products';
 import type { CartItem } from '@/store/cart';
 import type { OrderStatus } from '@/lib/api';
 
@@ -10,7 +10,10 @@ export const describeItem = (item: CartItem) => {
     product,
     option,
     name: product?.name ?? item.slug,
-    price: option?.price ?? null,
+    price: priceOf(item.slug, item.optionId, item.amount),
+    label: product?.quantity
+      ? `${item.amount ?? ''} ${product.quantity.unitLabel}`.trim()
+      : option?.label,
     recipient: Object.values(item.recipient).filter(Boolean).join(', '),
   };
 };

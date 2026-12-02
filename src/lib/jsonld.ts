@@ -1,11 +1,11 @@
-import { site } from '@/config/site';
+import { currency, site } from '@/config/site';
 import type { Guide } from '@/data/guides';
-import type { Product } from '@/data/products';
+import { flowOf, type Product } from '@/data/products';
 import type { QA } from '@/data/seo';
 
 /**
  * Структурированные данные schema.org. Правила: никаких выдуманных aggregateRating/review;
- * Offer — только с реальной ценой (пока все цены null → Offer не выводится).
+ * Offer/AggregateOffer — только с реальной ценой (null → не выводится).
  */
 const abs = (path: string) => `${site.url}${path === '/' ? '' : path}`;
 const real = (url: string) => url !== '#';
@@ -63,8 +63,46 @@ export function breadcrumbLd(items: { name: string; href: string }[]) {
   };
 }
 
-export function productLd(p: Product, description: string) {
+const usd = (cents: number) => (cents / 100).toFixed(2);
+
+/** Offer/AggregateOffer с ценой в валюте магазина; у товаров «через менеджера» — пометка в description. */
+function offersLd(p: Product) {
+  const base = {
+    priceCurrency: currency.code,
+    availability: 'https://schema.org/InStock',
+    seller: { '@id': ORG_ID },
+    ...(flowOf(p) === 'manual'
+      ? { description: 'Заказ оформляется через менеджера в Telegram' }
+      : {}),
+  };
+  if (p.quantity) {
+    const q = p.quantity;
+    return {
+      '@type': 'Offer',
+      price: usd(q.centsPerStep),
+      ...base,
+      description: `${usd(q.centsPerStep)} ${currency.code} за каждые ${q.step} ${q.unitLabel}, от ${q.min}`,
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: usd(q.centsPerStep),
+        priceCurrency: currency.code,
+        referenceQuantity: { '@type': 'QuantitativeValue', value: q.step, unitText: q.unitLabel },
+      },
+    };
+  }
   const prices = (p.options ?? []).map((o) => o.price).filter((x): x is number => x !== null);
+  if (prices.length === 0 || prices.length !== (p.options ?? []).length) return null;
+  return {
+    '@type': 'AggregateOffer',
+    lowPrice: usd(Math.min(...prices)),
+    highPrice: usd(Math.max(...prices)),
+    offerCount: prices.length,
+    ...base,
+  };
+}
+
+export function productLd(p: Product, description: string) {
+  const offers = offersLd(p);
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -74,19 +112,7 @@ export function productLd(p: Product, description: string) {
     sku: p.slug,
     url: abs(`/product/${p.slug}`),
     image: abs(`/product/${p.slug}/opengraph-image`),
-    // Offer — только когда все цены реальные. Валюта — уточнить на этапе 2.
-    ...(prices.length > 0 && prices.length === (p.options ?? []).length
-      ? {
-          offers: {
-            '@type': 'AggregateOffer',
-            lowPrice: Math.min(...prices),
-            highPrice: Math.max(...prices),
-            priceCurrency: 'BYN',
-            offerCount: prices.length,
-            seller: { '@id': ORG_ID },
-          },
-        }
-      : {}),
+    ...(offers ? { offers } : {}),
   };
 }
 

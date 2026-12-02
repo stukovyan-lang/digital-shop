@@ -7,8 +7,7 @@ import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
   title: 'Гайды',
-  description:
-    'Гайды AIveyan: как пополнить Steam из Беларуси, оплатить ChatGPT Plus, купить Telegram Stars и сменить регион Steam.',
+  description: 'Гайды AIveyan: как оплатить ChatGPT из Беларуси и купить Telegram Stars.',
   path: '/guides',
 });
 
@@ -23,8 +22,7 @@ export default function GuidesPage() {
       />
       <h1 className="nx-display mt-6 text-3xl font-extrabold sm:text-4xl">Гайды</h1>
       <p className="mt-4 text-lg text-muted">
-        Пошаговые инструкции: как оплатить зарубежные сервисы и пополнить игровые аккаунты из
-        Беларуси.
+        Пошаговые инструкции: как оплатить зарубежные сервисы из Беларуси.
       </p>
       <ul className="mt-8 grid list-none gap-4 p-0">
         {guides.map((g) => (

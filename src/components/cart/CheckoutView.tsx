@@ -75,7 +75,7 @@ export function CheckoutView() {
                     <div className="min-w-0 flex-1">
                       <div className="font-semibold">{d.name}</div>
                       <div className="truncate text-sm text-muted">
-                        {[d.option?.label, d.recipient].filter(Boolean).join(' · ')}
+                        {[d.label, d.recipient].filter(Boolean).join(' · ')}
                       </div>
                     </div>
                     <div className="font-semibold whitespace-nowrap">{formatPrice(d.price)}</div>

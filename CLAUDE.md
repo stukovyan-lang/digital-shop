@@ -21,6 +21,11 @@
 - `delivery: 'pending'` рендерится как manual: бейдж «Выдача уточняется», выбор тарифа/срока, «Написать менеджеру», текст копируется.
 - **Discord Nitro** (`discord-nitro`, категория «Игры»): тарифы Nitro и Nitro Basic на 1 мес. и 1 год, цены `[ЦЕНА]`, поле `discordUsername` (username из профиля, не отображаемое имя), есть в бегущей строке и FAQ («Как получить Discord Nitro?», ответ `[ПОРЯДОК]`).
 
+## Каталог и цены (с 2026-12-02)
+- Товары: Telegram Stars, Telegram Premium, ChatGPT, Spotify, Discord Nitro. Steam, PS Plus, Xbox, Google AI/Gemini удалены (308 на `/`); `/catalog/games` → `/catalog/discord`. Категории: telegram, ai, music, discord.
+- Цены в USD, хранятся в **центах**; валюта — `currency` в `src/config/site.ts`; формат «4,99 $» (`formatPrice`). Расчёт цен — `priceOf` в `src/data/products.ts` (Stars: 1 $ за 50, количество кратно 50). Выгода показывается только если > 0 (у Spotify 3/6 мес её нет).
+- JSON-LD: Offer/AggregateOffer в USD.
+
 ## Стек
 - Next.js 16.4 (App Router, Turbopack, `cacheComponents`, PPR), React 19, TS strict, Tailwind v4.
 - Hero: R3F + drei + postprocessing; уровни качества `high|medium|low` (`?q=`), CSS-фолбэк `HeroStage.tsx`.

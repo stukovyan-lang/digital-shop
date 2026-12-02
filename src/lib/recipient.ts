@@ -11,14 +11,6 @@ type FieldDef = {
 
 /** Поля получателя: подписи, подсказки и проверка. Набор полей задаёт товар (recipientFields). */
 export const FIELDS: Record<RecipientField, FieldDef> = {
-  steamLogin: {
-    label: 'Логин Steam',
-    placeholder: 'login',
-    type: 'text',
-    autoComplete: 'off',
-    hint: 'Логин для входа, не никнейм профиля.',
-    validate: (v) => (/^[A-Za-z0-9_.-]{2,64}$/.test(v.trim()) ? null : 'Введите логин Steam'),
-  },
   tgUsername: {
     label: 'Telegram username',
     placeholder: '@username',

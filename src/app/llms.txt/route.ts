@@ -13,7 +13,7 @@ export function GET() {
     '',
     `> ${site.tagline}`,
     '',
-    'Товары выдаются автоматически или через менеджера в Telegram (способ указан на странице товара). Для заказа нужны только данные получателя: Telegram username, логин Steam, email или username Discord.',
+    'Товары выдаются автоматически или через менеджера в Telegram (способ указан на странице товара). Для заказа нужны только данные получателя: Telegram username, email или username Discord.',
     '',
     ...categories.flatMap((c) => [
       `## ${categorySeo[c.id].h1}`,

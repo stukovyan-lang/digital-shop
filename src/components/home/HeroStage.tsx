@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Logo } from '@/components/ui/Logo';
 import { LogoTile } from '@/components/ui/LogoTile';
 import { PH } from '@/config/placeholders';
-import { getProduct } from '@/data/products';
+import { formatPrice, formatPriceShort, getProduct, priceFrom } from '@/data/products';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { detectQuality, lower, rememberQuality, type Quality } from '@/hooks/useQuality';
 import { cn } from '@/lib/cn';
@@ -19,8 +19,8 @@ const PINK = '#ff2e88';
 const BLUE = '#3b82f6';
 const VIOLET = '#a855f7';
 
-// 6 карточек вокруг знака. Первые четыре — по углам (они же на мобильном, сетка 2×2 через mx/my),
-// последние две — глубже, сверху и снизу по центру. Порядок совпадает с раскладкой 3D-сцены.
+// 5 карточек вокруг знака. Первые четыре — по углам (они же на мобильном, сетка 2×2 через mx/my),
+// пятая (Discord Nitro) — глубже, сверху по центру. Порядок совпадает с раскладкой 3D-сцены.
 const CARDS = [
   {
     slug: 'telegram-stars',
@@ -35,7 +35,7 @@ const CARDS = [
     hex: BLUE,
   },
   {
-    slug: 'steam-topup',
+    slug: 'telegram-premium',
     x: 1,
     y: 0,
     mx: 1,
@@ -71,7 +71,7 @@ const CARDS = [
     hex: PINK,
   },
   {
-    slug: 'ps-plus-turkey',
+    slug: 'discord-nitro',
     x: 0.5,
     y: 0,
     z: -40,
@@ -80,22 +80,19 @@ const CARDS = [
     glow: 'rgba(59,130,246,.65)',
     hex: BLUE,
   },
-  {
-    slug: 'xbox',
-    x: 0.5,
-    y: 1,
-    z: -30,
-    r: -2,
-    ry: -4,
-    glow: 'rgba(168,85,247,.6)',
-    hex: VIOLET,
-  },
 ] as const;
+
+/** «от 4,99 $» или «от 1 $ за 50». */
+function cardPrice(slug: string) {
+  const f = priceFrom(getProduct(slug)!);
+  if (f.cents === null) return `от ${PH.PRICE}`;
+  return f.per ? `от ${formatPriceShort(f.cents)} ${f.per}` : `от ${formatPrice(f.cents)}`;
+}
 
 const sceneCards = CARDS.map((c) => ({
   slug: c.slug,
   name: getProduct(c.slug)!.name,
-  priceText: `от ${PH.PRICE}`,
+  priceText: cardPrice(c.slug),
   glow: c.hex,
 }));
 
@@ -311,7 +308,7 @@ export function HeroStage() {
                   <div>
                     <div className="nx-display text-base leading-tight font-bold">{p.name}</div>
                     <div className="mt-1 text-xs text-muted">
-                      от <span className="text-ink">{PH.PRICE}</span>
+                      от <span className="text-ink">{cardPrice(c.slug).slice(3)}</span>
                     </div>
                   </div>
                 </Link>

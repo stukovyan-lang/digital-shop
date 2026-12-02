@@ -3,7 +3,17 @@ import { Block, Bullets, FactTable, QAList, Steps } from '@/components/seo/Block
 import { Updated } from '@/components/seo/Updated';
 import { PH } from '@/config/placeholders';
 import { getGuide } from '@/data/guides';
-import { categories, flowOf, formatPrice, products, type Product } from '@/data/products';
+import {
+  categories,
+  flowOf,
+  formatPrice,
+  formatSaving,
+  perMonthCents,
+  priceOf,
+  products,
+  savingPercent,
+  type Product,
+} from '@/data/products';
 import { faqOf, howToOf, requirementsOf, type ProductSeo as Seo } from '@/data/seo';
 
 const link = 'font-semibold text-blue-t no-underline hover:text-[#b3ccff]';
@@ -15,6 +25,24 @@ export function ProductSeo({ product: p, seo }: { product: Product; seo: Seo }) 
   const category = categories.find((c) => c.id === p.category);
   const related = products.filter((x) => x.category === p.category && x.slug !== p.slug);
 
+  const priceRows: [string, string][] = p.quantity
+    ? p.quantity.presets.map((n) => [
+        `${n} ${p.quantity!.unitLabel}`,
+        formatPrice(priceOf(p.slug, undefined, n)),
+      ])
+    : (p.options ?? []).map((o) => {
+        const month = p.perMonth ? perMonthCents(o) : null;
+        const pct = savingPercent(p, o);
+        const extra =
+          month !== null
+            ? ` (${formatPrice(month)} / мес${pct !== null ? `, ${formatSaving(pct)}` : ''})`
+            : '';
+        return [
+          o.label + (o.hint ? ` — ${o.hint.toLowerCase()}` : ''),
+          formatPrice(o.price) + extra,
+        ];
+      });
+
   return (
     <div className="mx-auto mt-6 grid max-w-[1240px] gap-6 px-4 sm:px-6 lg:grid-cols-2">
       <Block id="howto" title={seo.howToTitle ?? `Как купить ${p.name} из Беларуси`}>
@@ -25,15 +53,12 @@ export function ProductSeo({ product: p, seo }: { product: Product; seo: Seo }) 
         <Bullets items={requirementsOf(p, seo)} />
       </Block>
 
-      {p.options && p.options.length > 0 && (
+      {priceRows.length > 0 && (
         <Block id="prices" title="Варианты и цены">
-          <FactTable
-            head={['Вариант', 'Цена']}
-            rows={p.options.map((o) => [o.label, formatPrice(o.price)] as [string, string])}
-          />
+          <FactTable head={['Вариант', 'Цена']} rows={priceRows} />
           <p className="text-sm">
             {auto ? 'Выдача автоматическая' : 'Оформление через менеджера в Telegram'}, срок —{' '}
-            {PH.TERM}. Комиссия — {PH.FEE}.
+            {PH.TERM}. Цены в долларах США.
           </p>
         </Block>
       )}

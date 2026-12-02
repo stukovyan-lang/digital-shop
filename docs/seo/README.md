@@ -8,12 +8,12 @@
 | Флаг `NEXT_PUBLIC_ALLOW_INDEXING` вместо `site.indexable` | `src/config/site.ts` |
 | Canonical на каждой странице (раньше у всех товаров был canonical главной), OG с картинкой и `og:url` везде | `src/lib/seo.ts` (`pageMeta`) |
 | Уникальные title/description/H1 и прямой ответ у 10 товаров; блоки «Как купить…», «Что нужно для заказа», «Варианты и цены», мини-FAQ, перелинковка, дата обновления | `src/data/seo.ts`, `src/components/product/ProductSeo.tsx` |
-| Категории `/catalog/telegram|games|ai|music` | `src/app/catalog/[category]` |
+| Категории `/catalog/telegram|ai|music|discord` | `src/app/catalog/[category]` |
 | Гайды `/guides` + 4 черновика (`[ПРОВЕРИТЬ]` на непроверенных фактах) | `src/data/guides.ts` |
 | `/about`, дисклеймер о торговых марках в футере, единая формулировка бренда `site.tagline` | `src/app/about`, `Footer.tsx` |
 | Хлебные крошки | `components/seo/Breadcrumbs.tsx` |
 | FAQ на `<details>`: ответы в серверном HTML без `hidden` | `components/ui/Accordion.tsx` |
-| JSON-LD: Organization, WebSite, BreadcrumbList, Product (без Offer), FAQPage, Article, ItemList — 0 ошибок в validator.schema.org | `src/lib/jsonld.ts`, `schema-validation.md` |
+| JSON-LD: Organization, WebSite, BreadcrumbList, Product (с Offer/AggregateOffer, USD), FAQPage, Article, ItemList — 0 ошибок в validator.schema.org | `src/lib/jsonld.ts`, `schema-validation.md` |
 | Sitemap-индекс + 4 карты (pages/products/categories/guides) с `lastmod` из дат контента | `src/lib/sitemap.ts` |
 | `/llms.txt` | `src/app/llms.txt/route.ts` |
 | Боты не получают `data-js`: reveal-анимации и прелоадер не прячут текст | `Preloader.tsx` |
@@ -33,7 +33,7 @@
 | Верификация в кабинетах | Google Search Console, Яндекс Вебмастер, Bing Webmaster Tools → взять `content` из meta-тега → env `GOOGLE_SITE_VERIFICATION`, `YANDEX_VERIFICATION`, `BING_SITE_VERIFICATION` → прод-деплой. После запуска — отправить `https://aiveyan.com/sitemap.xml` в каждый кабинет. |
 | IndexNow | Сгенерировать ключ (8–128 символов `a-zA-Z0-9-`) → env `INDEXNOW_KEY` в Vercel (Production) и локально при запуске скрипта. |
 | Частотности | Проверить `semantics.csv` в Wordstat / Keyword Planner, убрать пустые запросы, поправить title/H1 под реальные частотности. |
-| Фактчек | Все `[ПРОВЕРИТЬ]` в `src/data/guides.ts` и `src/data/seo.ts` (Steam: карты, путь к логину, правила смены региона; ChatGPT Go для региона; Google AI Plus; Spotify в Беларуси; уровни PS Plus; ассортимент Xbox). |
+| Фактчек | Все `[ПРОВЕРИТЬ]` в `src/data/guides.ts` и `src/data/seo.ts` . |
 | Плейсхолдеры | Цены (`price` в `products.ts` → появится `Offer` в JSON-LD; валюта `BYN` — подтвердить), сроки, комиссия, порядок, контакты, email, реквизиты для `/about`. |
 | Перед включением индексации | Убедиться, что на сайте не осталось `[ЦЕНА]`/`[ПРОВЕРИТЬ]`, затем `NEXT_PUBLIC_ALLOW_INDEXING=true` в Vercel (Production) → прод-деплой → `npm run indexnow` → Rich Results Test по URL. |
 | Профили бренда вне сайта | Telegram-канал и бот (их URL сразу попадут в `sameAs`), Яндекс Бизнес/Справочник, при желании — отзовики. Описания — той же формулировкой, что `site.tagline`. |

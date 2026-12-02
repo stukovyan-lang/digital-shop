@@ -3,10 +3,11 @@ import { ViewTransition } from 'react';
 import { Badge } from '@/components/ui/Badge';
 import { LogoTile } from '@/components/ui/LogoTile';
 import { NeonCard } from '@/components/ui/NeonCard';
-import { formatPrice, type Product } from '@/data/products';
+import { formatPrice, formatPriceShort, priceFrom, type Product } from '@/data/products';
 
 /** Вся карточка кликабельна через «растянутую» ссылку на названии. */
 export function ProductCard({ product: p }: { product: Product }) {
+  const from = priceFrom(p);
   return (
     <NeonCard className="h-full">
       <div className="flex h-full flex-col gap-4 p-6">
@@ -31,7 +32,13 @@ export function ProductCard({ product: p }: { product: Product }) {
         </div>
         <div className="mt-auto flex items-center justify-between pt-2">
           <span className="text-sm text-muted">
-            от <span className="font-semibold text-ink">{formatPrice(p.priceFrom)}</span>
+            от{' '}
+            <span className="font-semibold text-ink">
+              {from.per && from.cents !== null
+                ? formatPriceShort(from.cents)
+                : formatPrice(from.cents)}
+            </span>
+            {from.per ? ` ${from.per}` : ''}
           </span>
           <span aria-hidden className="text-xl text-pink-t">
             →

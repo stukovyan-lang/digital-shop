@@ -13,15 +13,14 @@ export type SceneCard = { slug: string; name: string; priceText: string; glow: s
 
 type Layout = { pos: [number, number, number]; rot: [number, number, number]; speed: number };
 
-// Знак AIveyan — в центре, карточки парят вокруг него: 2+2 по бокам и 2 глубже, сверху и снизу.
+// Знак AIveyan — в центре, карточки парят вокруг него: 2+2 по бокам и одна глубже, сверху по центру.
 // На мобильном — 4 карточки 2×2, знак крупно за ними.
 const WIDE: Layout[] = [
   { pos: [-2.4, 1.15, 0.3], rot: [0, 0.2, -0.1], speed: 1.2 },
   { pos: [2.4, 1.25, 0.2], rot: [0, -0.2, 0.1], speed: 1.1 },
   { pos: [-2.4, -1.2, 0.7], rot: [0, 0.16, 0.08], speed: 1.4 },
   { pos: [2.4, -1.1, 0.9], rot: [0, -0.18, -0.1], speed: 1.6 },
-  { pos: [-0.15, 2.05, -1.5], rot: [0, 0.08, 0.03], speed: 1.5 },
-  { pos: [0.15, -2.05, -1.4], rot: [0, -0.08, -0.03], speed: 1.3 },
+  { pos: [0, 2.1, -1.5], rot: [0, 0.04, 0.02], speed: 1.5 },
 ];
 const COMPACT: Layout[] = [
   { pos: [-0.95, 2.0, 0.2], rot: [0, 0.14, -0.08], speed: 1.2 },

@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { getProduct, validAmount } from '@/data/products';
 
 export type CartItem = {
   id: string;
@@ -32,7 +33,21 @@ export const useCartStore = create<CartState>()(
       remove: (id) => set((s) => ({ items: s.items.filter((i) => i.id !== id) })),
       clear: () => set({ items: [] }),
     }),
-    { name: 'shop-cart', skipHydration: true },
+    {
+      name: 'shop-cart',
+      skipHydration: true,
+      // Позиции удалённых товаров/тарифов и некорректные количества из старой корзины отбрасываем.
+      merge: (persisted, current) => {
+        const stored = (persisted as Partial<CartState> | undefined)?.items ?? [];
+        const items = stored.filter((i) => {
+          const p = getProduct(i.slug);
+          if (!p) return false;
+          if (p.quantity) return validAmount(p.quantity, i.amount) !== null;
+          return p.options?.some((o) => o.id === i.optionId) ?? false;
+        });
+        return { ...current, items };
+      },
+    },
   ),
 );
 

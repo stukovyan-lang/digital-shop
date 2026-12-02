@@ -1,4 +1,4 @@
-import { getProduct } from '@/data/products';
+import { priceOf } from '@/data/products';
 import type { CartItem } from '@/store/cart';
 import type { Order, OrderStatus, OrdersApi, Quote } from '../types';
 import { delay, read, write } from './storage';
@@ -22,10 +22,9 @@ const statusAt = (createdAt: number): OrderStatus => {
 const hydrate = (o: Stored): Order => ({ ...o, status: statusAt(o.createdAt) });
 
 export const mockOrders: OrdersApi = {
-  async quote(productSlug, optionId): Promise<Quote> {
+  async quote(productSlug, optionId, amount): Promise<Quote> {
     await delay(150);
-    const option = getProduct(productSlug)?.options?.find((o) => o.id === optionId);
-    return { price: option?.price ?? null, fee: null };
+    return { price: priceOf(productSlug, optionId, amount), fee: null };
   },
 
   async createOrder(cart: CartItem[], contact: string) {
